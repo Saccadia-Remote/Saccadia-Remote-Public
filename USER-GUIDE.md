@@ -346,7 +346,7 @@ The context menu contains:
 | **Chat** | Opens or closes the encrypted session chat panel. |
 | **Screen recording** | Opens the recording panel. This item is shown only when the host grants recording permission. |
 | **Diagnostics** | Shows or hides live viewer-side playback and connection diagnostics over the remote screen. |
-| **Audio** | Enables or mutes playback of sound received from the host. A check mark means audio is enabled. |
+| **Audio** | Enables or mutes playback of sound received from the host. A check mark means audio is enabled. The saved choice applies from the start of the connection and is reapplied when the session reconnects. Muting clears queued playback. |
 | **Game mode** | Enables Ctrl+Alt+Shift+Z to switch fullscreen/windowed mode and permits relative mouse input when the host cursor is hidden in fullscreen. Off by default; remembered for this connection. |
 | **Max bitrate** | Limits the remote video stream from 1 Mbit/s up to the maximum supported by the current configuration. Unavailable values are disabled. |
 | **Picture quality** | Uses adaptive quality or a fixed quality from 50% to 100%. Adaptive mode reacts to current transport conditions. |

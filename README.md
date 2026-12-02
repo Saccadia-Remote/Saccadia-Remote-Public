@@ -11,7 +11,7 @@ find each other do not need access to the contents of a remote session.
 
 ## Official service and software
 
-Current package release: **0.4.174**. See [packages and checksums](packages/README.md).
+Current package release: **0.4.175**. See [packages and checksums](packages/README.md).
 
 This release improves Android LAN route publication, relay selection and bandwidth
 re-evaluation, and video pacing and budget recovery. The UDP payload limit remains
@@ -49,7 +49,9 @@ screen. See the [user guide](USER-GUIDE.md#manage-recent-connections).
 The Android viewer includes platform-specific shortcuts and a touchpad mode
 saved separately for each remote computer. See the
 [Android user guide](ANDROID-USER-GUIDE.md#touchpad-mode).
-Version 0.4.174 adds the active window's accessibility tree for Windows and Linux hosts.
+Version 0.4.175 fixes saved audio mute settings at connection startup and after
+Windows/Linux session recovery. Muting also clears queued playback.
+Version 0.4.174 added the active window's accessibility tree for Windows and Linux hosts.
 The host controls sharing in **Settings → MCP Host**. See the
 [User Guide](USER-GUIDE.md#read-the-active-windows-ui-tree).
 The gateway also provides MCP initialization instructions and a connection-independent
