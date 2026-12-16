@@ -77,10 +77,18 @@ already configured for that service.
 3. Read and accept the installer disclaimer.
 4. Allow the installation to finish and start Saccadia Remote.
 
-On Windows, run the MSI and install the matching .NET 8 Desktop Runtime if prompted.
-The Download button downloads Microsoft's Desktop Runtime installer for the MSI's
-x64 or x86 architecture directly. Install it, then run the Saccadia MSI again.
-The plain .NET Runtime and the .NET 10 SDK do not replace .NET 8 Desktop Runtime.
+On Windows, open the downloaded Setup.exe. Keep your internet connection active
+while setup downloads any missing Microsoft components. Setup checks .NET Framework
+4.6.2 and the .NET 8 Desktop Runtime for the selected Windows package (x64 or x86).
+Approve the Windows prompts. If setup asks for a restart, restart Windows and open
+the same Setup.exe again. Then review the disclaimer and choose Install.
+For troubleshooting, look next to the downloaded EXE for files starting with
+`Saccadia-install-`. Each run has its own date, time and process ID. The main log
+lists the stages and exit codes. The `-runtime.log` file covers prerequisites and
+`-msi.log` contains the detailed Windows Installer log if that stage started.
+If the folder cannot be used, check `%TEMP%`. Review logs for personal information
+before sharing them.
+
 The Windows installer adds Microsoft Defender process exclusions for the installed client,
 HostService, and RelayService executables. Existing exclusions are preserved; uninstallation
 removes only entries created by the installer. This reduces Defender inspection for those

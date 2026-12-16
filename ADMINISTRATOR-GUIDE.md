@@ -307,10 +307,17 @@ configuration, and restarts Coordinator. Edge reconnects automatically.
 
 Client installers are not universal downloads in this repository. Coordinator builds them from
 bundled templates for its own installation and inserts its bootstrap URL, instance ID, required
-version, and signalling TLS pin. Its download page provides Windows x64/x86 MSI, Linux x64
-tar.gz, and Android ARM64 APK packages. Linux includes installation and uninstallation scripts and requires .NET 8;
-Windows requires the matching .NET 8 Desktop Runtime. Follow the runtime installation link
-shown by the installer when a dependency is missing.
+version, and signalling TLS pin. Its download page provides Windows x64/x86 Setup.exe, Linux x64
+tar.gz, and Android ARM64 APK packages. Linux includes installation and uninstallation scripts
+and requires .NET 8. Windows Setup checks .NET Framework 4.6.2 and the matching .NET 8
+Desktop Runtime, then downloads and installs missing prerequisites from Microsoft.
+If a restart is required, run Setup.exe again afterwards. The Windows package API returns
+the personalized MSI by default for existing updaters. Add `?format=exe` for interactive setup.
+For unattended MSI deployment, install the prerequisites separately first.
+Interactive Setup.exe writes `Saccadia-install-*.log` beside the executable, falling
+back to `%TEMP%` if necessary. Match the launcher's log, `-runtime.log` and
+`-msi.log` by timestamp and process ID. Only stages that start produce logs.
+Review paths, usernames and server details before sharing diagnostic files.
 
 The bundled Windows/Linux clients include ten interface languages. There is no language
 selection in the installer: the GUI saves the system UI language on first launch, and users
