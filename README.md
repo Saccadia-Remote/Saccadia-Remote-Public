@@ -11,9 +11,13 @@ find each other do not need access to the contents of a remote session.
 
 ## Official service and software
 
-Current package release: **0.4.175**. See [packages and checksums](packages/README.md).
+Current package release: **0.4.176**. See [packages and checksums](packages/README.md).
 
-This release improves Android LAN route publication, relay selection and bandwidth
+Version 0.4.176 fixes frozen video in the Windows viewer after a host restart.
+If no route is confirmed within 12 seconds, the Coordinator prioritizes available
+server relays while continuing to check client routes.
+
+Earlier releases improved Android LAN route publication, relay selection and bandwidth
 re-evaluation, and video pacing and budget recovery. The UDP payload limit remains
 1200 bytes. Remaining Wi-Fi freezes are still under investigation.
 
@@ -23,7 +27,7 @@ are green, inactive nodes grey. The button is disabled without a usable local
 GeoIP database. Captures are not stored or refreshed automatically.
 See [Network map](ADMINISTRATOR-GUIDE.md#network-map).
 
-This release adds Android ID recovery through Google Play services Block Store.
+Android supports ID recovery through Google Play services Block Store.
 After successful authentication, the app retains its signing identity for a later
 reinstallation on the same device, user profile, package and signing identity.
 Full uninstall/reinstall recovery was verified with Android backup disabled on the
@@ -49,7 +53,8 @@ screen. See the [user guide](USER-GUIDE.md#manage-recent-connections).
 The Android viewer includes platform-specific shortcuts and a touchpad mode
 saved separately for each remote computer. See the
 [Android user guide](ANDROID-USER-GUIDE.md#touchpad-mode).
-Version 0.4.175 fixes saved audio mute settings at connection startup and after
+
+Version 0.4.175 fixed saved audio mute settings at connection startup and after
 Windows/Linux session recovery. Muting also clears queued playback.
 Version 0.4.174 added the active window's accessibility tree for Windows and Linux hosts.
 The host controls sharing in **Settings → MCP Host**. See the
